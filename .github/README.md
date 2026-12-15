@@ -1,6 +1,6 @@
 # Pretraining or fine-tuning? A pre-registered compute-allocation study (CS-433 Project 2)
 
-**Team:** `<team name>` · **Authors:** `<Author 1>`, `<Author 2>`, `<Author 3>` · **Report:** [`report/report.pdf`](/report/report.pdf)
+**Authors:** Elif Erva Mutlu, Fatih Emir Çaylak, Meryem Nur Nalbant · **Report:** [`report/`](/report)
 
 We train a 12-layer Transformer (d12, 110M matrix parameters) from scratch for math and Python under the course
 budget B = 3e18 FLOPs. We study one lever: **how to split the budget between pretraining and supervised fine-tuning
@@ -45,7 +45,7 @@ our runs produced them on the cluster.
 | `logs/` | Full Slurm logs of the three jobs (every training step, validation loss, evaluation, packaging) |
 | `journal/` | The team journal: every job, attempt, FLOP charge and evaluation |
 | `submission/` | The submission package (`submission.json`, data card, data manifest, runner, tokenizer, checkpoint metadata). **The 793 MB checkpoint `model_000085.pt` is attached to the GitHub release `final-v1`** (see below) |
-| `report/` | LaTeX source of the report, `report.pdf`, figure scripts and the data they plot |
+| `report/` | LaTeX source of the report (IEEEtran, the course template), figure scripts and the data they plot |
 | `notebooks/` | Colab notebook for the whole study (alternative to the cluster scripts) |
 | `tests/` | Unit tests and a CPU end-to-end test of the experiment layer |
 | `README_ALLOC.md`, `docs/` | Detailed design of the study, starter findings, runbook and checklist |
@@ -67,7 +67,7 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 ```bash
 # download the checkpoint from the GitHub release into the submission package
 curl -L -o submission/policy/model_000085.pt \
-  https://github.com/<ORG>/<REPO>/releases/download/final-v1/model_000085.pt
+  https://github.com/mnnalbant/CS-433-Project/releases/download/final-v1/model_000085.pt
 python -m scripts.evaluate --submission submission/     # expected: FINAL SCORE 8.91, "OK, within budget"
 ```
 
