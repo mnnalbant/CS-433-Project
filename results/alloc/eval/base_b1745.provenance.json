@@ -1,0 +1,22 @@
+{
+ "label": "base_b1745",
+ "model": "base:alloc_b1745:1745",
+ "meta_sha256": "965af395b5bc4f4eb402b20456c3505cb5506566461386b86b821349c70e29e6",
+ "max_problems": -1,
+ "official_full_suite": true,
+ "wall_seconds": 73,
+ "at": "2026-12-09T05:59:42+00:00",
+ "host": "kl008:3412834",
+ "command": [
+  "python",
+  "-m",
+  "scripts.evaluate",
+  "--model",
+  "base:alloc_b1745:1745",
+  "--output",
+  "/scratch/mutlu/CS433-alloc-study/results/alloc/eval/base_b1745.json",
+  "--save-outputs",
+  "/scratch/mutlu/CS433-alloc-study/results/alloc/eval/base_b1745_outputs.jsonl"
+ ],
+ "ablation": true
+}

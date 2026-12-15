@@ -1,0 +1,16 @@
+{
+  "comment": "Follow-up exploration written BEFORE the run (2026-12-10), after the 2x2 matrix and the first final run (final_b7295_s85, 8.91). Motivation: the free ablations C@255 (8.57) and D@255 (8.27) beat cell B (7.85, complete 85-step schedule), and a complete schedule beat a mid-schedule checkpoint at equal steps (C@85-A = -1.10, D@85-B = -1.95). The pre-registered rule only compared 85 vs 340 complete schedules. This follow-up tests ONE extra complete SFT schedule of 255 steps on base_b2000, everything else identical to cell B. It is exploration (not counted toward B) and is reported as a deviation from the original pre-registered rule.",
+  "label": "E255",
+  "parent_job": "base_b2000",
+  "sft_steps": 255,
+  "tag": "alloc_E_b2000_s255",
+  "free_ablation_checkpoints": [85, 170],
+  "reference_cell": "B",
+  "decision_rule": {
+    "statistic": "Delta = score(E255) - score(B), official validation score, paired subset-stratified bootstrap over problems (10000 draws, seed 0, same code as alloc.analyze)",
+    "go_final_v2_if": "Delta >= 0.50 points AND P_boot(Delta > 0) >= 0.80",
+    "otherwise": "keep the submitted final_b7295_s85; no new final run",
+    "final_v2": {"base_steps": 7125, "sft_steps": 255, "lineage_steps": 7380},
+    "submission_choice_after_final_v2": "submit whichever of final_b7295_s85 and final_b7125_s255 has the higher official validation score (model selection on the validation suite); report both"
+  }
+}

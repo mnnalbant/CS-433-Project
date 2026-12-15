@@ -1,0 +1,37 @@
+{
+  "comment": "Data of the allocation study. 'fineweb' (4 shards) is the REQUIRED tokenizer entry, unchanged, and is NOT in the training mixture. Pretraining reads 'fineweb_pt' (FineWeb sample-10BT, first 10 of 15 files, ~7B tokens: enough for the full-budget final run without repeating; raw files 1-4 are shared with 'fineweb' in the download cache), FineMath-4+ (5 files) and CodeParrot-clean (4 files). SFT sources = configs/data/baseline.json. No filters, no model-based selection: C_data = 0. Build with: python -m scripts.prepare_data --config configs/data/alloc_mathcode.json",
+  "pretrain": {
+    "fineweb": {
+      "registry": "fineweb",
+      "num_shards": 4
+    },
+    "fineweb_pt": {
+      "registry": "fineweb",
+      "num_shards": 10
+    },
+    "finemath": {
+      "registry": "finemath",
+      "num_shards": 5
+    },
+    "codeparrot": {
+      "registry": "codeparrot",
+      "num_shards": 4
+    }
+  },
+  "sft": {
+    "gsm8k": {
+      "registry": "gsm8k"
+    },
+    "mbpp": {
+      "registry": "mbpp"
+    },
+    "tinygsm": {
+      "registry": "tinygsm",
+      "max_docs": 21000
+    },
+    "smoltalk": {
+      "registry": "smoltalk",
+      "max_docs": 46000
+    }
+  }
+}

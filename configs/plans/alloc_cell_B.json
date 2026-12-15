@@ -1,0 +1,8 @@
+{
+  "note": "Allocation study, cell B: d12, 2000 pretraining steps + 85 SFT steps, 512 x 1024 tokens per step in both stages. Cross-check: python -m scripts.plan_budget --plan configs/plans/alloc_cell_B.json",
+  "models": {"policy": {"depth": 12, "aspect_ratio": 64, "head_dim": 128, "max_seq_len": 1024, "window_pattern": "L"}},
+  "train": [
+    {"model": "policy", "stage": "pretraining", "steps": 2000, "batch_size": 512},
+    {"model": "policy", "stage": "sft", "steps": 85, "batch_size": 512}
+  ]
+}

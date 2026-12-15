@@ -1,0 +1,159 @@
+{
+ "spec": "configs/alloc/experiment.json",
+ "spec_sha256": "a85d6a9295c4c47f0fd852b18b83e3790c18302433db66d732c5f84611be006b",
+ "F": 773851824,
+ "tokens_per_step": 524288,
+ "q": 405721225101312.0,
+ "budget": 3e+18,
+ "jobs": [
+  {
+   "job": "base_b1745",
+   "kind": "base",
+   "steps": 1745,
+   "tokens": 914882560,
+   "flops": 7.079835378017894e+17,
+   "parent": null,
+   "parent_step": null,
+   "cells": [
+    "A",
+    "C"
+   ]
+  },
+  {
+   "job": "sft_A",
+   "kind": "sft",
+   "steps": 85,
+   "tokens": 44564480,
+   "flops": 3.448630413361152e+16,
+   "parent": "alloc_b1745",
+   "parent_step": 1745,
+   "cells": [
+    "A"
+   ]
+  },
+  {
+   "job": "sft_C",
+   "kind": "sft",
+   "steps": 340,
+   "tokens": 178257920,
+   "flops": 1.3794521653444608e+17,
+   "parent": "alloc_b1745",
+   "parent_step": 1745,
+   "cells": [
+    "C"
+   ]
+  },
+  {
+   "job": "base_b2000",
+   "kind": "base",
+   "steps": 2000,
+   "tokens": 1048576000,
+   "flops": 8.11442450202624e+17,
+   "parent": null,
+   "parent_step": null,
+   "cells": [
+    "B",
+    "D"
+   ]
+  },
+  {
+   "job": "sft_B",
+   "kind": "sft",
+   "steps": 85,
+   "tokens": 44564480,
+   "flops": 3.448630413361152e+16,
+   "parent": "alloc_b2000",
+   "parent_step": 2000,
+   "cells": [
+    "B"
+   ]
+  },
+  {
+   "job": "sft_D",
+   "kind": "sft",
+   "steps": 340,
+   "tokens": 178257920,
+   "flops": 1.3794521653444608e+17,
+   "parent": "alloc_b2000",
+   "parent_step": 2000,
+   "cells": [
+    "D"
+   ]
+  }
+ ],
+ "cells": [
+  {
+   "cell": "A",
+   "role": "experimental reference",
+   "base_steps": 1745,
+   "sft_steps": 85,
+   "lineage_steps": 1830,
+   "pretrain_tokens": 914882560,
+   "sft_tokens": 44564480,
+   "C_pretrain": 7.079835378017894e+17,
+   "C_SFT": 3.448630413361152e+16,
+   "C_total": 7.42469841935401e+17,
+   "share_of_B": 0.24748994731180032
+  },
+  {
+   "cell": "B",
+   "role": "extra pretraining",
+   "base_steps": 2000,
+   "sft_steps": 85,
+   "lineage_steps": 2085,
+   "pretrain_tokens": 1048576000,
+   "sft_tokens": 44564480,
+   "C_pretrain": 8.11442450202624e+17,
+   "C_SFT": 3.448630413361152e+16,
+   "C_total": 8.459287543362355e+17,
+   "share_of_B": 0.28197625144541183
+  },
+  {
+   "cell": "C",
+   "role": "extra SFT",
+   "base_steps": 1745,
+   "sft_steps": 340,
+   "lineage_steps": 2085,
+   "pretrain_tokens": 914882560,
+   "sft_tokens": 178257920,
+   "C_pretrain": 7.079835378017894e+17,
+   "C_SFT": 1.3794521653444608e+17,
+   "C_total": 8.459287543362355e+17,
+   "share_of_B": 0.28197625144541183
+  },
+  {
+   "cell": "D",
+   "role": "both increments",
+   "base_steps": 2000,
+   "sft_steps": 340,
+   "lineage_steps": 2340,
+   "pretrain_tokens": 1048576000,
+   "sft_tokens": 178257920,
+   "C_pretrain": 8.11442450202624e+17,
+   "C_SFT": 1.3794521653444608e+17,
+   "C_total": 9.493876667370701e+17,
+   "share_of_B": 0.31646255557902336
+  }
+ ],
+ "equality": {
+  "B": 8.459287543362355e+17,
+  "C": 8.459287543362355e+17,
+  "abs_diff": 0.0,
+  "rel_diff": 0.0,
+  "equal_up_to_fp": true,
+  "increment_B_minus_A": 1.0345891240083456e+17,
+  "increment_C_minus_A": 1.0345891240083456e+17
+ },
+ "planned_exploration": 1.8642890293405286e+18,
+ "exploration_cap_flops": 2.5e+18,
+ "final_lineage_steps": 7380,
+ "final_lineage_flops": 2.9942226412476826e+18,
+ "final_sft_candidates": [
+  85,
+  340,
+  680
+ ],
+ "final_rule": "Pre-registered. Relevant SFT return = D-B (the extra SFT on the LONGER base, closest to the final base). 680 if D-B 95% CI lower bound > 0 AND B-C < 0 (SFT beat pretraining at equal FLOPs) AND D > D@255 (still improving at 340); else 340 if D-B > 0; else 85. Pretraining steps = lineage_steps - SFT steps. Ties/ambiguity resolve to the tested, cheaper option.",
+ "retry_pool_steps": 400,
+ "probe_allowance_flops": 8000000000000000.0
+}

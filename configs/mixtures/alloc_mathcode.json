@@ -1,0 +1,8 @@
+{
+  "comment": "Frozen pretraining mixture (exploration AND final run): token proportions measured BEFORE packing (nanochat/dataloader.py). 'fineweb_pt' is FineWeb (10 files); the 4-file 'fineweb' source only trains the tokenizer.",
+  "sources": {
+    "fineweb_pt": 0.85,
+    "finemath": 0.075,
+    "codeparrot": 0.075
+  }
+}

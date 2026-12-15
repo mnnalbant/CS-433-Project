@@ -1,0 +1,222 @@
+{
+ "mixture": "gsm8k:40,mbpp:80,tinygsm:10,smoltalk:10",
+ "description": "gsm8k x40 (7,100 rows), mbpp x80 (446 rows), tinygsm x10 (21,000 rows), smoltalk x10 (46,000 rows)",
+ "dataset_conversations": 989680,
+ "device_batch_size": 16,
+ "nproc": 1,
+ "max_seq_len": 1024,
+ "ranks": {},
+ "grad_accum": 32,
+ "exhaustion_yield_per_rank": {
+  "0": 26986
+ },
+ "exhaustion_yield": 26986,
+ "max_steps_available": 844,
+ "branches": {
+  "85": {
+   "num_iterations": 85,
+   "optimizer_steps_executed": 85,
+   "exact": true,
+   "rows": 43520,
+   "row_capacity_tokens": 44608000,
+   "charged_tokens": 44564480,
+   "content_tokens": 44034038,
+   "padding_tokens": 573962,
+   "padding_fraction": 0.012866795193687231,
+   "supervised_tokens": 33094542,
+   "conversations": 99837,
+   "distinct_conversations": 51242,
+   "repeated_conversation_occurrences": 48595,
+   "repeats_by_source": {
+    "smoltalk": 16335,
+    "gsm8k": 21576,
+    "mbpp": 3191,
+    "tinygsm": 7493
+   },
+   "per_source": {
+    "gsm8k": {
+     "conversations": 28563,
+     "tokens": 5056592,
+     "supervised_tokens": 2970640,
+     "truncated": 0,
+     "token_share": 0.11483371113955072,
+     "conversation_share": 0.28609633702935783
+    },
+    "mbpp": {
+     "conversations": 3637,
+     "tokens": 583269,
+     "supervised_tokens": 352391,
+     "truncated": 0,
+     "token_share": 0.013245866754259511,
+     "conversation_share": 0.036429379889219425
+    },
+    "smoltalk": {
+     "conversations": 46430,
+     "tokens": 33269680,
+     "supervised_tokens": 26128279,
+     "truncated": 19787,
+     "token_share": 0.755544608468567,
+     "conversation_share": 0.4650580446127187
+    },
+    "tinygsm": {
+     "conversations": 21207,
+     "tokens": 5124497,
+     "supervised_tokens": 3643232,
+     "truncated": 0,
+     "token_share": 0.11637581363762278,
+     "conversation_share": 0.212416238468704
+    }
+   },
+   "lr_multiplier": {
+    "first": 1.0,
+    "at_half": 0.9875,
+    "last3": [
+     0.04632352941176476,
+     0.022794117647058743,
+     0.0
+    ],
+    "zero_lr_steps": 1,
+    "nonzero_updates": 84
+   }
+  },
+  "340": {
+   "num_iterations": 340,
+   "optimizer_steps_executed": 340,
+   "exact": true,
+   "rows": 174080,
+   "row_capacity_tokens": 178432000,
+   "charged_tokens": 178257920,
+   "content_tokens": 176112640,
+   "padding_tokens": 2319360,
+   "padding_fraction": 0.012998565279770445,
+   "supervised_tokens": 132458011,
+   "conversations": 399016,
+   "distinct_conversations": 74154,
+   "repeated_conversation_occurrences": 324862,
+   "repeats_by_source": {
+    "smoltalk": 139686,
+    "gsm8k": 107439,
+    "mbpp": 13937,
+    "tinygsm": 63800
+   },
+   "per_source": {
+    "gsm8k": {
+     "conversations": 114539,
+     "tokens": 20337242,
+     "supervised_tokens": 11947805,
+     "truncated": 0,
+     "token_share": 0.11547860505640027,
+     "conversation_share": 0.28705365198388033
+    },
+    "mbpp": {
+     "conversations": 14383,
+     "tokens": 2306490,
+     "supervised_tokens": 1393645,
+     "truncated": 0,
+     "token_share": 0.01309667494621624,
+     "conversation_share": 0.036046173587024076
+    },
+    "smoltalk": {
+     "conversations": 185416,
+     "tokens": 132943374,
+     "supervised_tokens": 104516924,
+     "truncated": 79201,
+     "token_share": 0.7548769582921476,
+     "conversation_share": 0.4646831204763719
+    },
+    "tinygsm": {
+     "conversations": 84678,
+     "tokens": 20525534,
+     "supervised_tokens": 14599637,
+     "truncated": 0,
+     "token_share": 0.11654776170523592,
+     "conversation_share": 0.2122170539527237
+    }
+   },
+   "lr_multiplier": {
+    "first": 1.0,
+    "at_half": 0.9939338235294117,
+    "last3": [
+     0.01158088235294108,
+     0.00569852941176463,
+     0.0
+    ],
+    "zero_lr_steps": 1,
+    "nonzero_updates": 339
+   }
+  },
+  "680": {
+   "num_iterations": 680,
+   "optimizer_steps_executed": 680,
+   "exact": true,
+   "rows": 348160,
+   "row_capacity_tokens": 356864000,
+   "charged_tokens": 356515840,
+   "content_tokens": 352194713,
+   "padding_tokens": 4669287,
+   "padding_fraction": 0.01308421975878766,
+   "supervised_tokens": 265031237,
+   "conversations": 797583,
+   "distinct_conversations": 74546,
+   "repeated_conversation_occurrences": 723037,
+   "repeats_by_source": {
+    "smoltalk": 324882,
+    "gsm8k": 221626,
+    "mbpp": 28328,
+    "tinygsm": 148201
+   },
+   "per_source": {
+    "gsm8k": {
+     "conversations": 228726,
+     "tokens": 40629940,
+     "supervised_tokens": 23872363,
+     "truncated": 0,
+     "token_share": 0.11536215195825497,
+     "conversation_share": 0.2867739156927868
+    },
+    "mbpp": {
+     "conversations": 28774,
+     "tokens": 4617195,
+     "supervised_tokens": 2796555,
+     "truncated": 0,
+     "token_share": 0.013109779419090825,
+     "conversation_share": 0.036076496113884075
+    },
+    "smoltalk": {
+     "conversations": 370882,
+     "tokens": 265903983,
+     "supervised_tokens": 209169683,
+     "truncated": 158070,
+     "token_share": 0.7549914101067156,
+     "conversation_share": 0.46500740361818144
+    },
+    "tinygsm": {
+     "conversations": 169201,
+     "tokens": 41043595,
+     "supervised_tokens": 29192636,
+     "truncated": 0,
+     "token_share": 0.1165366585159386,
+     "conversation_share": 0.21214218457514766
+    }
+   },
+   "lr_multiplier": {
+    "first": 1.0,
+    "at_half": 0.996966911764706,
+    "last3": [
+     0.005790441176470651,
+     0.002849264705882426,
+     0.0
+    ],
+    "zero_lr_steps": 1,
+    "nonzero_updates": 679
+   }
+  }
+ },
+ "mixture_conversation_shares": {
+  "gsm8k": 0.28696144208228924,
+  "mbpp": 0.03605205723062,
+  "smoltalk": 0.46479670196427125,
+  "tinygsm": 0.21218979872281948
+ },
+ "all_branches_exact": true
+}

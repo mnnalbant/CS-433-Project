@@ -1,0 +1,22 @@
+{
+ "label": "base_b2000",
+ "model": "base:alloc_b2000:2000",
+ "meta_sha256": "02e651f5e640741cae33b37fb07c2a603ae35abeff6ead051cedf97f94cecaa3",
+ "max_problems": -1,
+ "official_full_suite": true,
+ "wall_seconds": 73,
+ "at": "2026-12-09T06:00:55+00:00",
+ "host": "kl008:3412834",
+ "command": [
+  "python",
+  "-m",
+  "scripts.evaluate",
+  "--model",
+  "base:alloc_b2000:2000",
+  "--output",
+  "/scratch/mutlu/CS433-alloc-study/results/alloc/eval/base_b2000.json",
+  "--save-outputs",
+  "/scratch/mutlu/CS433-alloc-study/results/alloc/eval/base_b2000_outputs.jsonl"
+ ],
+ "ablation": true
+}

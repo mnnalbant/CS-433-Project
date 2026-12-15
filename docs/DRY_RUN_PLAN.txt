@@ -1,0 +1,55 @@
+Allocation study 'alloc_pt_vs_sft_d12'  (spec configs/alloc/experiment.json sha256 a85d6a9295c4)
+Model: d12, width 768, 6 heads x 128, context 1024, vocab 32768, window 'L'
+F = estimate_flops() = 773,851,824 FLOPs/token (110,100,936 matmul params incl. gates)
+Global batch 512 x 1024 = 524,288 charged tokens/step (both stages)
+q = F x 524,288 = 4.057212e+14 FLOPs per optimizer step | B = 3.0e+18 = 7394.24 q
+
+Physical jobs (each executed once; shared bases counted once in physical spend)
+  job          stage   steps          tokens        FLOPs             parent  cells
+  base_b1745   base     1745     914,882,560   7.0798e+17        random init  A,C
+  sft_A        sft        85      44,564,480   3.4486e+16   alloc_b1745@1745  A
+  sft_C        sft       340     178,257,920   1.3795e+17   alloc_b1745@1745  C
+  base_b2000   base     2000   1,048,576,000   8.1144e+17        random init  B,D
+  sft_B        sft        85      44,564,480   3.4486e+16   alloc_b2000@2000  B
+  sft_D        sft       340     178,257,920   1.3795e+17   alloc_b2000@2000  D
+  matrix total          4595   2,409,103,360   1.8643e+18
+
+  time estimate on one A100-80GB at the brief's measured 2.40 s/step (+ ~2-5 min startup/compile per job; slower GPUs proportionally longer):
+    base_b1745   ~   70 min
+    sft_A        ~    3 min
+    sft_C        ~   14 min
+    base_b2000   ~   80 min
+    sft_B        ~    3 min
+    sft_D        ~   14 min
+    matrix total ~3.1 h of training; plus data prep (CPU) and ~5 min of evaluation per checkpoint
+
+Official lineage cost per cell (inherited ledger = C_pretrain + C_SFT; C_RL = 0)
+  cell  base  sft  steps   C_pretrain        C_SFT      C_total  % of B  role
+  A     1745   85   1830   7.0798e+17   3.4486e+16   7.4247e+17  24.75%  experimental reference
+  B     2000   85   2085   8.1144e+17   3.4486e+16   8.4593e+17  28.20%  extra pretraining
+  C     1745  340   2085   7.0798e+17   1.3795e+17   8.4593e+17  28.20%  extra SFT
+  D     2000  340   2340   8.1144e+17   1.3795e+17   9.4939e+17  31.65%  both increments
+  B == C: 8.459287543362355e+17 vs 8.459287543362355e+17 (|diff| 0, rel 0) -> EQUAL up to floating point; increments over A: B 1.0346e+17, C 1.0346e+17 (= 255 q each)
+
+EXPLORATION budget (does not count toward B; a practical limit on your GPU time, reported in the report)
+  matrix (4595 q)                           1.8643e+18
+  retry pool (needs --allow-retry, 400 q)      1.6229e+17
+  probe allowance                               8.0000e+15
+  maximum                                       2.0346e+18  <  exploration cap 2.50e+18
+
+FINAL run (official, the submitted lineage): 7380 steps = 2.994223e+18 FLOPs = 99.81% of B (strictly below B; margin 5.777e+15)
+  SFT steps chosen after the exploration by the pre-registered rule: Pre-registered. Relevant SFT return = D-B (the extra SFT on the LONGER base, closest to the final base). 680 if D-B 95% CI lower bound > 0 AND B-C < 0 (SFT beat pretraining at equal FLOPs) AND D > D@255 (still improving at 340); else 340 if D-B > 0; else 85. Pretraining steps = lineage_steps - SFT steps. Ties/ambiguity resolve to the tested, cheaper option.
+    SFT   base     base tokens   C_pretrain        C_SFT      C_total x baseline  ~A100-80GB
+     85   7295   3,824,680,960   2.9597e+18   3.4486e+16   2.9942e+18      2.83x       4.9 h
+    340   7040   3,690,987,520   2.8563e+18   1.3795e+17   2.9942e+18      2.83x       4.9 h
+    680   6700   3,512,729,600   2.7183e+18   2.7589e+17   2.9942e+18      2.83x       4.9 h
+  baseline (brief Table 2): 2520 + 85 steps = 1.057e+18, validation score 8.87; the final run must beat it (gate: python -m alloc.final --gate)
+
+Cross-check against scripts/plan_budget.py:
+  plan_budget cell A: 7.425e+17 vs alloc 7.424698e+17 -> OK
+  plan_budget cell B: 8.459e+17 vs alloc 8.459288e+17 -> OK
+  plan_budget cell C: 8.459e+17 vs alloc 8.459288e+17 -> OK
+  plan_budget cell D: 9.494e+17 vs alloc 9.493877e+17 -> OK
+  plan_budget final S=85: 2.994e+18 vs alloc 2.994223e+18 -> OK
+  plan_budget final S=340: 2.994e+18 vs alloc 2.994223e+18 -> OK
+  plan_budget final S=680: 2.994e+18 vs alloc 2.994223e+18 -> OK

@@ -1,0 +1,20 @@
+# Python dependencies of this repository, pinned to the versions in uv.lock (the environment used for all runs).
+# Preferred install (exact, what runs/experiment.sh does):  uv sync --locked --extra gpu
+# pip alternative (CUDA 12.8 wheels for torch):
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu128
+# Python >= 3.10 (see .python-version).
+
+filelock==4.1.0
+kernels==0.17.2
+numpy==2.2.6
+psutil==7.2.2
+pyarrow==25.0.1
+requests==2.34.2
+rustbpe==0.1.0
+tiktoken==0.14.0
+torch==2.9.1
+wandb==0.31.0
+
+# analysis, figures and the Colab notebook (dev group in pyproject.toml)
+matplotlib==3.10.9
+ipykernel==7.3.0

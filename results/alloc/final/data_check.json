@@ -1,0 +1,128 @@
+{
+ "mixture": {
+  "fineweb_pt": 0.8500000000000001,
+  "finemath": 0.07500000000000001,
+  "codeparrot": 0.07500000000000001
+ },
+ "available": {
+  "fineweb_pt": {
+   "row_groups": 10201,
+   "sampled": 16,
+   "tokens": 7015281255.25,
+   "files": 53
+  },
+  "finemath": {
+   "row_groups": 511,
+   "sampled": 16,
+   "tokens": 863963796.5,
+   "files": 3
+  },
+  "codeparrot": {
+   "row_groups": 187,
+   "sampled": 16,
+   "tokens": 955836767.1875,
+   "files": 1
+  }
+ },
+ "measured": {
+  "from": "base_b2000 (2000 steps)",
+  "prepack_ratio": 1.6472689285278321,
+  "fraction_read": {
+   "fineweb_pt": 0.2041956670914616,
+   "finemath": 0.1487279843444227,
+   "codeparrot": 0.13903743315508021
+  },
+  "steps": 2000,
+  "prepack_tokens": {
+   "fineweb_pt": 1468063661,
+   "finemath": 129640774,
+   "codeparrot": 129582229
+  }
+ },
+ "prepack_ratio_used": 1.6472689285278321,
+ "prepack_ratio_basis": "measured",
+ "candidates": {
+  "85": {
+   "base_steps": 7295,
+   "sources": {
+    "fineweb_pt": {
+     "needed_prepack_tokens": 5355236390.899001,
+     "available_tokens_est": 7015281255.25,
+     "fraction_by_tokens": 0.7633673114518855,
+     "fraction_by_loader_projection": 0.7448036957161063,
+     "fraction": 0.7633673114518855
+    },
+    "finemath": {
+     "needed_prepack_tokens": 472520858.0205001,
+     "available_tokens_est": 863963796.5,
+     "fraction_by_tokens": 0.5469220584644024,
+     "fraction_by_loader_projection": 0.5424853228962818,
+     "fraction": 0.5469220584644024
+    },
+    "codeparrot": {
+     "needed_prepack_tokens": 472520858.0205001,
+     "available_tokens_est": 955836767.1875,
+     "fraction_by_tokens": 0.49435308856225335,
+     "fraction_by_loader_projection": 0.507139037433155,
+     "fraction": 0.507139037433155
+    }
+   },
+   "max_fraction": 0.7633673114518855
+  },
+  "340": {
+   "base_steps": 7040,
+   "sources": {
+    "fineweb_pt": {
+     "needed_prepack_tokens": 5168041698.688002,
+     "available_tokens_est": 7015281255.25,
+     "fraction_by_tokens": 0.7366834643757745,
+     "fraction_by_loader_projection": 0.7187687481619449,
+     "fraction": 0.7366834643757745
+    },
+    "finemath": {
+     "needed_prepack_tokens": 456003679.2960001,
+     "available_tokens_est": 863963796.5,
+     "fraction_by_tokens": 0.5278041523768874,
+     "fraction_by_loader_projection": 0.523522504892368,
+     "fraction": 0.5278041523768874
+    },
+    "codeparrot": {
+     "needed_prepack_tokens": 456003679.2960001,
+     "available_tokens_est": 955836767.1875,
+     "fraction_by_tokens": 0.47707275441785657,
+     "fraction_by_loader_projection": 0.4894117647058824,
+     "fraction": 0.4894117647058824
+    }
+   },
+   "max_fraction": 0.7366834643757745
+  },
+  "680": {
+   "base_steps": 6700,
+   "sources": {
+    "fineweb_pt": {
+     "needed_prepack_tokens": 4918448775.740001,
+     "available_tokens_est": 7015281255.25,
+     "fraction_by_tokens": 0.7011050016076261,
+     "fraction_by_loader_projection": 0.6840554847563963,
+     "fraction": 0.7011050016076261
+    },
+    "finemath": {
+     "needed_prepack_tokens": 433980774.3300001,
+     "available_tokens_est": 863963796.5,
+     "fraction_by_tokens": 0.5023136109268672,
+     "fraction_by_loader_projection": 0.49823874755381603,
+     "fraction": 0.5023136109268672
+    },
+    "codeparrot": {
+     "needed_prepack_tokens": 433980774.3300001,
+     "available_tokens_est": 955836767.1875,
+     "fraction_by_tokens": 0.45403230889199414,
+     "fraction_by_loader_projection": 0.4657754010695187,
+     "fraction": 0.4657754010695187
+    }
+   },
+   "max_fraction": 0.7011050016076261
+  }
+ },
+ "max_data_fraction": 0.95
+}

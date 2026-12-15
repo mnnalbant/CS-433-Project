@@ -1,0 +1,45 @@
+{
+ "base_steps": 7295,
+ "sft_steps": 85,
+ "base_tag": "final_b7295",
+ "sft_tag": "final_b7295_s85",
+ "lineage_steps": 7380,
+ "lineage_flops": 2.9942226412476826e+18,
+ "share_of_B": 0.9980742137492276,
+ "why": "extra SFT does not pay on the longer base (D-B <= 0): spend it on pretraining",
+ "rule": "Pre-registered. Relevant SFT return = D-B (the extra SFT on the LONGER base, closest to the final base). 680 if D-B 95% CI lower bound > 0 AND B-C < 0 (SFT beat pretraining at equal FLOPs) AND D > D@255 (still improving at 340); else 340 if D-B > 0; else 85. Pretraining steps = lineage_steps - SFT steps. Ties/ambiguity resolve to the tested, cheaper option.",
+ "evidence": {
+  "D-B": {
+   "estimate": -0.5203427524856101,
+   "ci95": [
+    -3.170385269492413,
+    2.174625523286235
+   ],
+   "p_boot_le0": 0.6503,
+   "p_boot_ge0": 0.3501
+  },
+  "B-C": {
+   "estimate": 0.40554683411826264,
+   "ci95": [
+    -2.1846546310832027,
+    2.920068027210883
+   ],
+   "p_boot_le0": 0.3771,
+   "p_boot_ge0": 0.6235
+  },
+  "D_still_rising_at_end": false,
+  "D": 7.330062794348509,
+  "D@255": 8.270408163265305
+ },
+ "best_exploration_cell": "B",
+ "best_exploration_score": 7.850405546834119,
+ "baseline_validation_score": 8.87,
+ "data_check": {
+  "max_fraction": 0.7633673114518855,
+  "prepack_ratio": 1.6472689285278321,
+  "basis": "measured"
+ },
+ "frozen_at": "2026-12-09T12:42:20+00:00",
+ "journal_revision": 569,
+ "spec_sha256": "a85d6a9295c4c47f0fd852b18b83e3790c18302433db66d732c5f84611be006b"
+}

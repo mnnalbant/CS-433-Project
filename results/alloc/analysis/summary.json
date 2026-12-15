@@ -1,0 +1,1503 @@
+{
+ "generated_at": "2026-12-09T06:06:43+00:00",
+ "official_full_suite": true,
+ "bootstrap": {
+  "replicates": 10000,
+  "seed": 0,
+  "scheme": "paired, stratified by subset; question sampling only (no training-seed variability)"
+ },
+ "cells": {
+  "A": {
+   "scores": {
+    "math/arithmetic": 0.5,
+    "math/gsm8k_easy": 3.4013605442176873,
+    "code/python_math": 19.5,
+    "code/mbpp_easy": 0.0,
+    "family/math": 1.9506802721088436,
+    "family/code": 9.75,
+    "final": 5.850340136054422
+   },
+   "final_ci95": [
+    4.340136054421769,
+    7.475340136054422
+   ],
+   "counts": {
+    "math/arithmetic": [
+     1,
+     200
+    ],
+    "math/gsm8k_easy": [
+     5,
+     147
+    ],
+    "code/python_math": [
+     39,
+     200
+    ],
+    "code/mbpp_easy": [
+     0,
+     91
+    ]
+   },
+   "lineage_flops_ledger": 7.42469841935401e+17,
+   "lineage_flops_plan": 7.42469841935401e+17,
+   "validity": {
+    "valid": true,
+    "base_resumed_mid_stage": false,
+    "sft_attempts": 1,
+    "base_attempts": 1,
+    "sft_state": "completed",
+    "base_state": "completed"
+   },
+   "base_steps": 1745,
+   "sft_steps": 85
+  },
+  "B": {
+   "scores": {
+    "math/arithmetic": 1.5,
+    "math/gsm8k_easy": 6.802721088435375,
+    "code/python_math": 22.0,
+    "code/mbpp_easy": 1.098901098901099,
+    "family/math": 4.151360544217687,
+    "family/code": 11.54945054945055,
+    "final": 7.850405546834119
+   },
+   "final_ci95": [
+    6.040816326530613,
+    9.764655285191
+   ],
+   "counts": {
+    "math/arithmetic": [
+     3,
+     200
+    ],
+    "math/gsm8k_easy": [
+     10,
+     147
+    ],
+    "code/python_math": [
+     44,
+     200
+    ],
+    "code/mbpp_easy": [
+     1,
+     91
+    ]
+   },
+   "lineage_flops_ledger": 8.459287543362355e+17,
+   "lineage_flops_plan": 8.459287543362355e+17,
+   "validity": {
+    "valid": true,
+    "base_resumed_mid_stage": false,
+    "sft_attempts": 1,
+    "base_attempts": 1,
+    "sft_state": "completed",
+    "base_state": "completed"
+   },
+   "base_steps": 2000,
+   "sft_steps": 85
+  },
+  "C": {
+   "scores": {
+    "math/arithmetic": 2.0,
+    "math/gsm8k_easy": 4.081632653061225,
+    "code/python_math": 21.5,
+    "code/mbpp_easy": 2.197802197802198,
+    "family/math": 3.040816326530612,
+    "family/code": 11.848901098901099,
+    "final": 7.444858712715856
+   },
+   "final_ci95": [
+    5.680272108843537,
+    9.410168105703818
+   ],
+   "counts": {
+    "math/arithmetic": [
+     4,
+     200
+    ],
+    "math/gsm8k_easy": [
+     6,
+     147
+    ],
+    "code/python_math": [
+     43,
+     200
+    ],
+    "code/mbpp_easy": [
+     2,
+     91
+    ]
+   },
+   "lineage_flops_ledger": 8.459287543362355e+17,
+   "lineage_flops_plan": 8.459287543362355e+17,
+   "validity": {
+    "valid": true,
+    "base_resumed_mid_stage": false,
+    "sft_attempts": 1,
+    "base_attempts": 1,
+    "sft_state": "completed",
+    "base_state": "completed"
+   },
+   "base_steps": 1745,
+   "sft_steps": 340
+  },
+  "D": {
+   "scores": {
+    "math/arithmetic": 0.5,
+    "math/gsm8k_easy": 6.122448979591836,
+    "code/python_math": 20.5,
+    "code/mbpp_easy": 2.197802197802198,
+    "family/math": 3.3112244897959187,
+    "family/code": 11.348901098901099,
+    "final": 7.330062794348509
+   },
+   "final_ci95": [
+    5.475340136054422,
+    9.289442700156986
+   ],
+   "counts": {
+    "math/arithmetic": [
+     1,
+     200
+    ],
+    "math/gsm8k_easy": [
+     9,
+     147
+    ],
+    "code/python_math": [
+     41,
+     200
+    ],
+    "code/mbpp_easy": [
+     2,
+     91
+    ]
+   },
+   "lineage_flops_ledger": 9.493876667370701e+17,
+   "lineage_flops_plan": 9.493876667370701e+17,
+   "validity": {
+    "valid": true,
+    "base_resumed_mid_stage": false,
+    "sft_attempts": 1,
+    "base_attempts": 1,
+    "sft_state": "completed",
+    "base_state": "completed"
+   },
+   "base_steps": 2000,
+   "sft_steps": 340
+  }
+ },
+ "contrasts": [
+  {
+   "contrast": "B-A",
+   "description": "extra pretraining at short SFT",
+   "math/arithmetic": {
+    "estimate": 1.0,
+    "ci95": [
+     -1.0,
+     3.0000000000000004
+    ],
+    "p_boot_le0": 0.2284,
+    "p_boot_ge0": 0.9068
+   },
+   "math/gsm8k_easy": {
+    "estimate": 3.4013605442176873,
+    "ci95": [
+     -1.3605442176870755,
+     8.843537414965986
+    ],
+    "p_boot_le0": 0.1171,
+    "p_boot_ge0": 0.9293
+   },
+   "code/python_math": {
+    "estimate": 2.5,
+    "ci95": [
+     -5.0,
+     10.499999999999996
+    ],
+    "p_boot_le0": 0.2758,
+    "p_boot_ge0": 0.765
+   },
+   "code/mbpp_easy": {
+    "estimate": 1.098901098901099,
+    "ci95": [
+     0.0,
+     3.296703296703297
+    ],
+    "p_boot_le0": 0.3702,
+    "p_boot_ge0": 1.0
+   },
+   "family/math": {
+    "estimate": 2.2006802721088436,
+    "ci95": [
+     -0.5204081632653059,
+     4.991496598639456
+    ],
+    "p_boot_le0": 0.0604,
+    "p_boot_ge0": 0.9476
+   },
+   "family/code": {
+    "estimate": 1.7994505494505493,
+    "ci95": [
+     -2.003777472527471,
+     5.799450549450551
+    ],
+    "p_boot_le0": 0.1826,
+    "p_boot_ge0": 0.8314
+   },
+   "final": {
+    "estimate": 2.0000654107796967,
+    "ci95": [
+     -0.3996598639455771,
+     4.399792320774463
+    ],
+    "p_boot_le0": 0.0508,
+    "p_boot_ge0": 0.9496
+   },
+   "delta_flops": 1.0345891240083456e+17,
+   "gain_per_1e17_flops": {
+    "estimate": 1.9331977925988357,
+    "ci95": [
+     -0.386298149353398,
+     4.252695315149062
+    ]
+   },
+   "time": {
+    "delta_clean_gpu_h": 0.24514772222222225,
+    "delta_wall_gpu_h": 0.240833333333333,
+    "gain_per_gpu_h": {
+     "estimate": 8.158613070720973,
+     "ci95": [
+      -1.6302817759134316,
+      17.94751458790274
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "C-A",
+   "description": "extra SFT at short pretraining",
+   "math/arithmetic": {
+    "estimate": 1.5,
+    "ci95": [
+     -0.5,
+     4.0
+    ],
+    "p_boot_le0": 0.1197,
+    "p_boot_ge0": 0.9538
+   },
+   "math/gsm8k_easy": {
+    "estimate": 0.6802721088435373,
+    "ci95": [
+     -3.4013605442176873,
+     5.442176870748299
+    ],
+    "p_boot_le0": 0.4346,
+    "p_boot_ge0": 0.6777
+   },
+   "code/python_math": {
+    "estimate": 2.0,
+    "ci95": [
+     -5.0,
+     9.499999999999998
+    ],
+    "p_boot_le0": 0.3193,
+    "p_boot_ge0": 0.7247
+   },
+   "code/mbpp_easy": {
+    "estimate": 2.197802197802198,
+    "ci95": [
+     0.0,
+     5.4945054945054945
+    ],
+    "p_boot_le0": 0.1266,
+    "p_boot_ge0": 1.0
+   },
+   "family/math": {
+    "estimate": 1.0901360544217682,
+    "ci95": [
+     -1.3605442176870748,
+     3.6309523809523814
+    ],
+    "p_boot_le0": 0.1936,
+    "p_boot_ge0": 0.8143
+   },
+   "family/code": {
+    "estimate": 2.0989010989010985,
+    "ci95": [
+     -1.8034340659340637,
+     6.148351648351648
+    ],
+    "p_boot_le0": 0.1537,
+    "p_boot_ge0": 0.8523
+   },
+   "final": {
+    "estimate": 1.594518576661434,
+    "ci95": [
+     -0.7006148613291483,
+     4.004557496075353
+    ],
+    "p_boot_le0": 0.0923,
+    "p_boot_ge0": 0.908
+   },
+   "delta_flops": 1.0345891240083456e+17,
+   "gain_per_1e17_flops": {
+    "estimate": 1.541209490472637,
+    "ci95": [
+     -0.6771914038828585,
+     3.870674263963218
+    ]
+   },
+   "time": {
+    "delta_clean_gpu_h": 0.249272652777778,
+    "delta_wall_gpu_h": 0.25416666666666665,
+    "gain_per_gpu_h": {
+     "estimate": 6.39668475018364,
+     "ci95": [
+      -2.810636680445382,
+      16.064969227271565
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "B-C",
+   "description": "PRIMARY: equal budget, pretraining vs SFT increment",
+   "math/arithmetic": {
+    "estimate": -0.5,
+    "ci95": [
+     -2.5000000000000004,
+     1.5
+    ],
+    "p_boot_le0": 0.7557,
+    "p_boot_ge0": 0.4086
+   },
+   "math/gsm8k_easy": {
+    "estimate": 2.72108843537415,
+    "ci95": [
+     -2.0408163265306127,
+     7.482993197278912
+    ],
+    "p_boot_le0": 0.1758,
+    "p_boot_ge0": 0.8855
+   },
+   "code/python_math": {
+    "estimate": 0.5,
+    "ci95": [
+     -7.0,
+     8.5
+    ],
+    "p_boot_le0": 0.4684,
+    "p_boot_ge0": 0.5802
+   },
+   "code/mbpp_easy": {
+    "estimate": -1.098901098901099,
+    "ci95": [
+     -5.4945054945054945,
+     2.197802197802198
+    ],
+    "p_boot_le0": 0.8178,
+    "p_boot_ge0": 0.3884
+   },
+   "family/math": {
+    "estimate": 1.1105442176870755,
+    "ci95": [
+     -1.6105442176870737,
+     3.901360544217686
+    ],
+    "p_boot_le0": 0.218,
+    "p_boot_ge0": 0.7924
+   },
+   "family/code": {
+    "estimate": -0.2994505494505493,
+    "ci95": [
+     -4.648351648351648,
+     3.9505494505494507
+    ],
+    "p_boot_le0": 0.556,
+    "p_boot_ge0": 0.4536
+   },
+   "final": {
+    "estimate": 0.40554683411826264,
+    "ci95": [
+     -2.1846546310832027,
+     2.920068027210883
+    ],
+    "p_boot_le0": 0.3771,
+    "p_boot_ge0": 0.6235
+   },
+   "delta_flops": 0.0,
+   "time": {
+    "delta_clean_gpu_h": -0.004124930555555739,
+    "delta_wall_gpu_h": -0.013333333333333641
+   }
+  },
+  {
+   "contrast": "D-B",
+   "description": "extra SFT at long pretraining",
+   "math/arithmetic": {
+    "estimate": -1.0,
+    "ci95": [
+     -3.0000000000000004,
+     1.0
+    ],
+    "p_boot_le0": 0.9056,
+    "p_boot_ge0": 0.2182
+   },
+   "math/gsm8k_easy": {
+    "estimate": -0.6802721088435382,
+    "ci95": [
+     -6.122448979591836,
+     4.761904761904762
+    ],
+    "p_boot_le0": 0.6355,
+    "p_boot_ge0": 0.4567
+   },
+   "code/python_math": {
+    "estimate": -1.5,
+    "ci95": [
+     -9.5,
+     6.5
+    ],
+    "p_boot_le0": 0.6705,
+    "p_boot_ge0": 0.3761
+   },
+   "code/mbpp_easy": {
+    "estimate": 1.098901098901099,
+    "ci95": [
+     -2.197802197802198,
+     5.4945054945054945
+    ],
+    "p_boot_le0": 0.3899,
+    "p_boot_ge0": 0.8179
+   },
+   "family/math": {
+    "estimate": -0.8401360544217686,
+    "ci95": [
+     -3.7908163265306123,
+     2.061224489795918
+    ],
+    "p_boot_le0": 0.7117,
+    "p_boot_ge0": 0.2999
+   },
+   "family/code": {
+    "estimate": -0.20054945054945073,
+    "ci95": [
+     -4.60164835164835,
+     4.197802197802199
+    ],
+    "p_boot_le0": 0.5428,
+    "p_boot_ge0": 0.4658
+   },
+   "final": {
+    "estimate": -0.5203427524856101,
+    "ci95": [
+     -3.170385269492413,
+     2.174625523286235
+    ],
+    "p_boot_le0": 0.6503,
+    "p_boot_ge0": 0.3501
+   },
+   "delta_flops": 1.0345891240083456e+17,
+   "gain_per_1e17_flops": {
+    "estimate": -0.5029462811957927,
+    "ci95": [
+     -3.0643906802434535,
+     2.10192188649829
+    ]
+   },
+   "time": {
+    "delta_clean_gpu_h": 0.2479440555555552,
+    "delta_wall_gpu_h": 0.2594444444444446,
+    "gain_per_gpu_h": {
+     "estimate": -2.0986296740194295,
+     "ci95": [
+      -12.786696024587874,
+      8.770629803621087
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "D-C",
+   "description": "extra pretraining at long SFT",
+   "math/arithmetic": {
+    "estimate": -1.5,
+    "ci95": [
+     -4.0,
+     0.5
+    ],
+    "p_boot_le0": 0.9524,
+    "p_boot_ge0": 0.1191
+   },
+   "math/gsm8k_easy": {
+    "estimate": 2.040816326530612,
+    "ci95": [
+     -2.72108843537415,
+     6.802721088435375
+    ],
+    "p_boot_le0": 0.2461,
+    "p_boot_ge0": 0.8328
+   },
+   "code/python_math": {
+    "estimate": -1.0,
+    "ci95": [
+     -8.5,
+     6.5
+    ],
+    "p_boot_le0": 0.6271,
+    "p_boot_ge0": 0.4247
+   },
+   "code/mbpp_easy": {
+    "estimate": 0.0,
+    "ci95": [
+     -3.296703296703297,
+     3.296703296703297
+    ],
+    "p_boot_le0": 0.6527,
+    "p_boot_ge0": 0.6486
+   },
+   "family/math": {
+    "estimate": 0.2704081632653068,
+    "ci95": [
+     -2.4302721088435373,
+     2.9013605442176873
+    ],
+    "p_boot_le0": 0.4225,
+    "p_boot_ge0": 0.5823
+   },
+   "family/code": {
+    "estimate": -0.5,
+    "ci95": [
+     -4.549450549450551,
+     3.5000000000000018
+    ],
+    "p_boot_le0": 0.5978,
+    "p_boot_ge0": 0.4181
+   },
+   "final": {
+    "estimate": -0.11479591836734748,
+    "ci95": [
+     -2.5247269099947687,
+     2.289347854526425
+    ],
+    "p_boot_le0": 0.5348,
+    "p_boot_ge0": 0.4664
+   },
+   "delta_flops": 1.0345891240083456e+17,
+   "gain_per_1e17_flops": {
+    "estimate": -0.11095797906959388,
+    "ci95": [
+     -2.4403184330926746,
+     2.2128087386582247
+    ]
+   },
+   "time": {
+    "delta_clean_gpu_h": 0.24381912499999947,
+    "delta_wall_gpu_h": 0.24611111111111095,
+    "gain_per_gpu_h": {
+     "estimate": -0.4708240929309698,
+     "ci95": [
+      -10.354917441340067,
+      9.389533550850164
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "D-A",
+   "description": "both increments",
+   "math/arithmetic": {
+    "estimate": 0.0,
+    "ci95": [
+     -1.5,
+     1.5
+    ],
+    "p_boot_le0": 0.6568,
+    "p_boot_ge0": 0.6509
+   },
+   "math/gsm8k_easy": {
+    "estimate": 2.721088435374149,
+    "ci95": [
+     -2.0408163265306123,
+     7.482993197278912
+    ],
+    "p_boot_le0": 0.1688,
+    "p_boot_ge0": 0.8911
+   },
+   "code/python_math": {
+    "estimate": 1.0,
+    "ci95": [
+     -5.5,
+     7.5
+    ],
+    "p_boot_le0": 0.4117,
+    "p_boot_ge0": 0.6432
+   },
+   "code/mbpp_easy": {
+    "estimate": 2.197802197802198,
+    "ci95": [
+     0.0,
+     5.4945054945054945
+    ],
+    "p_boot_le0": 0.1331,
+    "p_boot_ge0": 1.0
+   },
+   "family/math": {
+    "estimate": 1.360544217687075,
+    "ci95": [
+     -1.1802721088435373,
+     3.991496598639456
+    ],
+    "p_boot_le0": 0.1592,
+    "p_boot_ge0": 0.8603
+   },
+   "family/code": {
+    "estimate": 1.5989010989010985,
+    "ci95": [
+     -2.0,
+     5.247252747252748
+    ],
+    "p_boot_le0": 0.1967,
+    "p_boot_ge0": 0.8111
+   },
+   "final": {
+    "estimate": 1.4797226582940866,
+    "ci95": [
+     -0.7150706436420728,
+     3.779174843014129
+    ],
+    "p_boot_le0": 0.0958,
+    "p_boot_ge0": 0.9044
+   },
+   "delta_flops": 2.0691782480166912e+17,
+   "gain_per_1e17_flops": {
+    "estimate": 0.7151257557015215,
+    "ci95": [
+     -0.34558194506803297,
+     1.8264133825282916
+    ]
+   },
+   "time": {
+    "delta_clean_gpu_h": 0.49309177777777746,
+    "delta_wall_gpu_h": 0.5002777777777776,
+    "gain_per_gpu_h": {
+     "estimate": 3.000907183978549,
+     "ci95": [
+      -1.4501775853263872,
+      7.664242263470263
+     ]
+    }
+   }
+  },
+  {
+   "contrast": "(D-B)-(C-A)",
+   "description": "interaction: does longer pretraining change the return on extra SFT?",
+   "math/arithmetic": {
+    "estimate": -2.5,
+    "ci95": [
+     -6.0,
+     0.5
+    ],
+    "p_boot_le0": 0.9632,
+    "p_boot_ge0": 0.0765
+   },
+   "math/gsm8k_easy": {
+    "estimate": -1.3605442176870763,
+    "ci95": [
+     -8.843537414965985,
+     5.4421768707483
+    ],
+    "p_boot_le0": 0.6745,
+    "p_boot_ge0": 0.3864
+   },
+   "code/python_math": {
+    "estimate": -3.5,
+    "ci95": [
+     -15.0,
+     8.0
+    ],
+    "p_boot_le0": 0.7385,
+    "p_boot_ge0": 0.2882
+   },
+   "code/mbpp_easy": {
+    "estimate": -1.098901098901099,
+    "ci95": [
+     -5.4945054945054945,
+     2.197802197802198
+    ],
+    "p_boot_le0": 0.8171,
+    "p_boot_ge0": 0.3919
+   },
+   "family/math": {
+    "estimate": -1.9302721088435364,
+    "ci95": [
+     -5.880952380952381,
+     1.9013605442176864
+    ],
+    "p_boot_le0": 0.8347,
+    "p_boot_ge0": 0.1667
+   },
+   "family/code": {
+    "estimate": -2.299450549450551,
+    "ci95": [
+     -8.1978021978022,
+     3.75
+    ],
+    "p_boot_le0": 0.7764,
+    "p_boot_ge0": 0.2272
+   },
+   "final": {
+    "estimate": -2.1148613291470433,
+    "ci95": [
+     -5.690711669283098,
+     1.5205520669806354
+    ],
+    "p_boot_le0": 0.8784,
+    "p_boot_ge0": 0.1217
+   },
+   "delta_flops": null,
+   "time": {
+    "delta_clean_gpu_h": -0.0013285972222227826,
+    "delta_wall_gpu_h": 0.005277777777777715
+   }
+  }
+ ],
+ "equality_B_C": {
+  "B": 8.459287543362355e+17,
+  "C": 8.459287543362355e+17,
+  "rel_diff": 0.0,
+  "equal_up_to_fp": true
+ },
+ "winner": "B",
+ "wrong_in_every_cell": {
+  "math/arithmetic": 192,
+  "math/gsm8k_easy": 120,
+  "code/python_math": 94,
+  "code/mbpp_easy": 87
+ },
+ "budget": {
+  "spent": {
+   "matrix": 1.8642890293405286e+18,
+   "probes": 2029213634764800.0,
+   "external": 0,
+   "exploration": 1.8663182429752934e+18,
+   "final": 0,
+   "total": 1.8663182429752934e+18
+  },
+  "pending_matrix": 0.0,
+  "committed": 1.8663182429752934e+18,
+  "planned_exploration": 1.8642890293405286e+18,
+  "overrun_over_plan": 0.0,
+  "retry_pool": 1.622884900405248e+17,
+  "probe_allowance": 8000000000000000.0,
+  "exploration_cap": 2.5e+18,
+  "remaining_exploration": 6.336817570247066e+17,
+  "cap": 3e+18,
+  "final_lineage": 2.9942226412476826e+18,
+  "final_margin": 5777358752317440.0,
+  "final_replays": 0.0
+ },
+ "resources": {
+  "jobs": {
+   "base_b1745": [
+    {
+     "attempt_id": "base_b1745-1-176afc",
+     "status": "completed",
+     "start_step": 0,
+     "charged_steps": 1745,
+     "charge_basis": "exact: clean exit with terminal checkpoint (N - start step)",
+     "wall_seconds": 6460,
+     "peak_mem_mib": 9446.36,
+     "tok_per_sec_median": 147763,
+     "grad_accum": 32,
+     "gpu": "NVIDIA L40S"
+    }
+   ],
+   "sft_A": [
+    {
+     "attempt_id": "sft_A-1-6026dc",
+     "status": "completed",
+     "start_step": 0,
+     "charged_steps": 85,
+     "charge_basis": "exact: clean exit with terminal checkpoint (N - start step)",
+     "wall_seconds": 358,
+     "peak_mem_mib": 9453.27,
+     "tok_per_sec_median": 149831,
+     "grad_accum": 32,
+     "gpu": "NVIDIA L40S"
+    }
+   ],
+   "sft_C": [
+    {
+     "attempt_id": "sft_C-1-e18680",
+     "status": "completed",
+     "start_step": 0,
+     "charged_steps": 340,
+     "charge_basis": "exact: clean exit with terminal checkpoint (N - start step)",
+     "wall_seconds": 1273,
+     "peak_mem_mib": 9453.27,
+     "tok_per_sec_median": 149210,
+     "grad_accum": 32,
+     "gpu": "NVIDIA L40S"
+    }
+   ],
+   "base_b2000": [
+    {
+     "attempt_id": "base_b2000-1-bc60e7",
+     "status": "completed",
+     "start_step": 0,
+     "charged_steps": 2000,
+     "charge_basis": "exact: clean exit with terminal checkpoint (N - start step)",
+     "wall_seconds": 7349,
+     "peak_mem_mib": 9447.24,
+     "tok_per_sec_median": 148239,
+     "grad_accum": 32,
+     "gpu": "NVIDIA L40S"
+    }
+   ],
+   "sft_B": [
+    {
+     "attempt_id": "sft_B-1-e61fa4",
+     "status": "completed",
+     "start_step": 0,
+     "charged_steps": 85,
+     "charge_basis": "exact: clean exit with terminal checkpoint (N - start step)",
+     "wall_seconds": 336,
+     "peak_mem_mib": 9453.27,
+     "tok_per_sec_median": 149633,
+     "grad_accum": 32,
+     "gpu": "NVIDIA L40S"
+    }
+   ],
+   "sft_D": [
+    {
+     "attempt_id": "sft_D-1-bf14d9",
+     "status": "completed",
+     "start_step": 0,
+     "charged_steps": 340,
+     "charge_basis": "exact: clean exit with terminal checkpoint (N - start step)",
+     "wall_seconds": 1270,
+     "peak_mem_mib": 9453.27,
+     "tok_per_sec_median": 149752,
+     "grad_accum": 32,
+     "gpu": "NVIDIA L40S"
+    }
+   ]
+  },
+  "probes": [
+   {
+    "probe_id": "probe_sft_offbyone-1",
+    "name": "probe_sft_offbyone",
+    "flops": 607509258240.0,
+    "charge_basis": "ledgers of the probe's checkpoints",
+    "status": "completed",
+    "started_at": "2026-12-09T01:07:55+00:00",
+    "host": "kl008:3075367",
+    "topology": {
+     "nproc": 1,
+     "device_batch_size": 16,
+     "device_type": "cuda"
+    },
+    "ended_at": "2026-12-09T01:08:51+00:00",
+    "wall_seconds": 56,
+    "result": {
+     "G_chosen": 32,
+     "F_tiny": 27918624,
+     "chosen": {
+      "G": 32,
+      "num_iterations": 5,
+      "rc": 0,
+      "final_step": 5
+     },
+     "G1_control": {
+      "G": 1,
+      "num_iterations": 5,
+      "rc": 0,
+      "final_step": 4
+     },
+     "chosen_exact": true,
+     "G1_off_by_one_reproduced": true
+    },
+    "log": "probe_sft_offbyone-1.log"
+   },
+   {
+    "probe_id": "probe_d12_mem-2",
+    "name": "probe_d12_mem",
+    "flops": 2028606125506560.0,
+    "charge_basis": "ledgers of the probe's checkpoints",
+    "status": "completed",
+    "started_at": "2026-12-09T01:08:54+00:00",
+    "host": "kl008:3077832",
+    "topology": {
+     "nproc": 1,
+     "device_batch_size": 16,
+     "device_type": "cuda"
+    },
+    "ended_at": "2026-12-09T01:09:53+00:00",
+    "wall_seconds": 58,
+    "result": {
+     "rc": 0,
+     "peak_mem_mib": 9447.49,
+     "tok_per_sec_median": 150964,
+     "grad_accum": 32,
+     "steps_seen": 5
+    },
+    "log": "probe_d12_mem-2.log"
+   }
+  ],
+  "external": [],
+  "other": [
+   {
+    "what": "prepare_data + tok_train (CPU, not charged)",
+    "data_seconds": 7621,
+    "tokenizer_seconds": 44,
+    "at": "2026-12-09T01:00:29+00:00",
+    "host": "kl008:2846285",
+    "data_dir_gib": 28.01
+   },
+   {
+    "what": "evaluation of A (not charged)",
+    "wall_seconds": 43,
+    "at": "2026-12-09T05:55:57+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of B (not charged)",
+    "wall_seconds": 61,
+    "at": "2026-12-09T05:56:58+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of C (not charged)",
+    "wall_seconds": 54,
+    "at": "2026-12-09T05:57:52+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of D (not charged)",
+    "wall_seconds": 36,
+    "at": "2026-12-09T05:58:28+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of base_b1745 (not charged)",
+    "wall_seconds": 73,
+    "at": "2026-12-09T05:59:42+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of base_b2000 (not charged)",
+    "wall_seconds": 73,
+    "at": "2026-12-09T06:00:55+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of C@85 (not charged)",
+    "wall_seconds": 67,
+    "at": "2026-12-09T06:02:02+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of C@170 (not charged)",
+    "wall_seconds": 59,
+    "at": "2026-12-09T06:03:01+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of C@255 (not charged)",
+    "wall_seconds": 57,
+    "at": "2026-12-09T06:03:58+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of D@85 (not charged)",
+    "wall_seconds": 44,
+    "at": "2026-12-09T06:04:42+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of D@170 (not charged)",
+    "wall_seconds": 41,
+    "at": "2026-12-09T06:05:23+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   },
+   {
+    "what": "evaluation of D@255 (not charged)",
+    "wall_seconds": 76,
+    "at": "2026-12-09T06:06:39+00:00",
+    "host": "kl008:3412834",
+    "max_problems": -1
+   }
+  ]
+ },
+ "time_costs": {
+  "jobs": {
+   "base_b1745": {
+    "steps": 1745,
+    "median_step_s": 3.54815,
+    "clean_train_s": 6191.52175,
+    "measured_train_s": 6218.15251,
+    "wall_s": 6460.0,
+    "overhead_s": 242.0,
+    "attempts": 1,
+    "gpus": [
+     "NVIDIA L40S"
+    ],
+    "mfu_median_pct": 31.59,
+    "clean_gpu_h": 1.7198671527777778,
+    "wall_gpu_h": 1.7944444444444445
+   },
+   "sft_A": {
+    "steps": 85,
+    "median_step_s": 3.49917,
+    "clean_train_s": 297.42945,
+    "measured_train_s": 315.76231,
+    "wall_s": 358.0,
+    "overhead_s": 42.1,
+    "attempts": 1,
+    "gpus": [
+     "NVIDIA L40S"
+    ],
+    "mfu_median_pct": 32.03,
+    "clean_gpu_h": 0.08261929166666666,
+    "wall_gpu_h": 0.09944444444444445
+   },
+   "sft_C": {
+    "steps": 340,
+    "median_step_s": 3.51415,
+    "clean_train_s": 1194.811,
+    "measured_train_s": 1195.7404900000015,
+    "wall_s": 1273.0,
+    "overhead_s": 77.4,
+    "attempts": 1,
+    "gpus": [
+     "NVIDIA L40S"
+    ],
+    "mfu_median_pct": 31.9,
+    "clean_gpu_h": 0.3318919444444444,
+    "wall_gpu_h": 0.3536111111111111
+   },
+   "base_b2000": {
+    "steps": 2000,
+    "median_step_s": 3.53683,
+    "clean_train_s": 7073.66,
+    "measured_train_s": 7083.76744,
+    "wall_s": 7349.0,
+    "overhead_s": 265.3,
+    "attempts": 1,
+    "gpus": [
+     "NVIDIA L40S"
+    ],
+    "mfu_median_pct": 31.69,
+    "clean_gpu_h": 1.9649055555555555,
+    "wall_gpu_h": 2.0413888888888887
+   },
+   "sft_B": {
+    "steps": 85,
+    "median_step_s": 3.5038,
+    "clean_train_s": 297.823,
+    "measured_train_s": 299.76595999999984,
+    "wall_s": 336.0,
+    "overhead_s": 35.9,
+    "attempts": 1,
+    "gpus": [
+     "NVIDIA L40S"
+    ],
+    "mfu_median_pct": 31.99,
+    "clean_gpu_h": 0.0827286111111111,
+    "wall_gpu_h": 0.09333333333333334
+   },
+   "sft_D": {
+    "steps": 340,
+    "median_step_s": 3.5012399999999997,
+    "clean_train_s": 1190.4216,
+    "measured_train_s": 1192.633410000001,
+    "wall_s": 1270.0,
+    "overhead_s": 77.7,
+    "attempts": 1,
+    "gpus": [
+     "NVIDIA L40S"
+    ],
+    "mfu_median_pct": 32.01,
+    "clean_gpu_h": 0.3306726666666666,
+    "wall_gpu_h": 0.3527777777777778
+   }
+  },
+  "cells": {
+   "A": {
+    "clean_train_s": 6488.9511999999995,
+    "measured_train_s": 6533.91482,
+    "wall_s": 6818.0,
+    "clean_gpu_h": 1.8024864444444444,
+    "wall_gpu_h": 1.893888888888889
+   },
+   "B": {
+    "clean_train_s": 7371.483,
+    "measured_train_s": 7383.533399999999,
+    "wall_s": 7685.0,
+    "clean_gpu_h": 2.0476341666666666,
+    "wall_gpu_h": 2.134722222222222
+   },
+   "C": {
+    "clean_train_s": 7386.33275,
+    "measured_train_s": 7413.893000000002,
+    "wall_s": 7733.0,
+    "clean_gpu_h": 2.0517590972222224,
+    "wall_gpu_h": 2.1480555555555556
+   },
+   "D": {
+    "clean_train_s": 8264.0816,
+    "measured_train_s": 8276.40085,
+    "wall_s": 8619.0,
+    "clean_gpu_h": 2.295578222222222,
+    "wall_gpu_h": 2.3941666666666666
+   }
+  },
+  "stages": {
+   "base": {
+    "median_step_s": 3.54249,
+    "s_per_1e17_flops": 873.1340094705201,
+    "achieved_tflops_per_gpu": 114.52995635875105,
+    "mfu_median_pct": 31.64,
+    "overhead_s_per_job": 253.65
+   },
+   "sft": {
+    "median_step_s": 3.5025199999999996,
+    "s_per_1e17_flops": 863.2824174099816,
+    "achieved_tflops_per_gpu": 115.836947426799,
+    "mfu_median_pct": 32.0,
+    "overhead_s_per_job": 59.75
+   }
+  },
+  "gpus": [
+   "NVIDIA L40S"
+  ],
+  "nproc": 1,
+  "mixed_gpu_models": false
+ },
+ "ablations": {
+  "labels": [
+   "base_b1745",
+   "base_b2000",
+   "C@85",
+   "C@170",
+   "C@255",
+   "D@85",
+   "D@170",
+   "D@255"
+  ],
+  "scores": {
+   "base_b1745": {
+    "math/arithmetic": 2.5,
+    "math/gsm8k_easy": 3.4013605442176873,
+    "code/python_math": 0.0,
+    "code/mbpp_easy": 0.0,
+    "family/math": 2.9506802721088436,
+    "family/code": 0.0,
+    "final": 1.4753401360544218
+   },
+   "base_b2000": {
+    "math/arithmetic": 2.5,
+    "math/gsm8k_easy": 1.3605442176870748,
+    "code/python_math": 0.0,
+    "code/mbpp_easy": 0.0,
+    "family/math": 1.9302721088435375,
+    "family/code": 0.0,
+    "final": 0.9651360544217688
+   },
+   "C@85": {
+    "math/arithmetic": 1.0,
+    "math/gsm8k_easy": 3.4013605442176873,
+    "code/python_math": 13.5,
+    "code/mbpp_easy": 1.098901098901099,
+    "family/math": 2.2006802721088436,
+    "family/code": 7.299450549450549,
+    "final": 4.750065410779697
+   },
+   "C@170": {
+    "math/arithmetic": 0.5,
+    "math/gsm8k_easy": 9.523809523809524,
+    "code/python_math": 23.0,
+    "code/mbpp_easy": 0.0,
+    "family/math": 5.011904761904762,
+    "family/code": 11.5,
+    "final": 8.25595238095238
+   },
+   "C@255": {
+    "math/arithmetic": 2.0,
+    "math/gsm8k_easy": 8.16326530612245,
+    "code/python_math": 23.0,
+    "code/mbpp_easy": 1.098901098901099,
+    "family/math": 5.081632653061225,
+    "family/code": 12.04945054945055,
+    "final": 8.565541601255887
+   },
+   "D@85": {
+    "math/arithmetic": 1.0,
+    "math/gsm8k_easy": 3.4013605442176873,
+    "code/python_math": 17.0,
+    "code/mbpp_easy": 2.197802197802198,
+    "family/math": 2.2006802721088436,
+    "family/code": 9.5989010989011,
+    "final": 5.899790685504971
+   },
+   "D@170": {
+    "math/arithmetic": 2.0,
+    "math/gsm8k_easy": 4.761904761904762,
+    "code/python_math": 20.0,
+    "code/mbpp_easy": 3.296703296703297,
+    "family/math": 3.380952380952381,
+    "family/code": 11.648351648351648,
+    "final": 7.5146520146520155
+   },
+   "D@255": {
+    "math/arithmetic": 0.5,
+    "math/gsm8k_easy": 4.081632653061225,
+    "code/python_math": 28.499999999999996,
+    "code/mbpp_easy": 0.0,
+    "family/math": 2.290816326530612,
+    "family/code": 14.249999999999998,
+    "final": 8.270408163265305
+   }
+  },
+  "ci95": {
+   "base_b1745": [
+    0.6352040816326531,
+    2.4404761904761907
+   ],
+   "base_b2000": [
+    0.2950680272108844,
+    1.725340136054422
+   ],
+   "C@85": [
+    3.27468112244898,
+    6.34458398744113
+   ],
+   "C@170": [
+    6.380952380952381,
+    10.18622448979592
+   ],
+   "C@255": [
+    6.655358778126637,
+    10.610609628466772
+   ],
+   "D@85": [
+    4.239861329147043,
+    7.689102564102564
+   ],
+   "D@170": [
+    5.629447933019362,
+    9.50311028257457
+   ],
+   "D@255": [
+    6.565476190476191,
+    10.100340136054422
+   ]
+  },
+  "contrasts": [
+   {
+    "contrast": "A - base_b1745",
+    "description": "what 85 SFT steps add on base 1745",
+    "estimate": 4.375,
+    "ci95": [
+     2.6598639455782314,
+     6.1352040816326525
+    ]
+   },
+   {
+    "contrast": "B - base_b2000",
+    "description": "what 85 SFT steps add on base 2000",
+    "estimate": 6.88526949241235,
+    "ci95": [
+     4.954931972789116,
+     8.889817176870748
+    ]
+   },
+   {
+    "contrast": "C@85 - A",
+    "description": "85 SFT steps, same parent: mid-schedule (no warmdown) vs complete schedule",
+    "estimate": -1.1002747252747254,
+    "ci95": [
+     -3.225485675039247,
+     1.0450680272108839
+    ]
+   },
+   {
+    "contrast": "D@85 - B",
+    "description": "85 SFT steps, same parent: mid-schedule (no warmdown) vs complete schedule",
+    "estimate": -1.9506148613291474,
+    "ci95": [
+     -4.075680272108844,
+     0.1992853872318148
+    ]
+   }
+  ],
+  "all_scores": {
+   "A": 5.850340136054422,
+   "B": 7.850405546834119,
+   "C": 7.444858712715856,
+   "D": 7.330062794348509,
+   "base_b1745": 1.4753401360544218,
+   "base_b2000": 0.9651360544217688,
+   "C@85": 4.750065410779697,
+   "C@170": 8.25595238095238,
+   "C@255": 8.565541601255887,
+   "D@85": 5.899790685504971,
+   "D@170": 7.5146520146520155,
+   "D@255": 8.270408163265305
+  },
+  "all_ci": {
+   "A": [
+    4.340136054421769,
+    7.475340136054422
+   ],
+   "B": [
+    6.040816326530613,
+    9.764655285191
+   ],
+   "C": [
+    5.680272108843537,
+    9.410168105703818
+   ],
+   "D": [
+    5.475340136054422,
+    9.289442700156986
+   ],
+   "base_b1745": [
+    0.6352040816326531,
+    2.4404761904761907
+   ],
+   "base_b2000": [
+    0.2950680272108844,
+    1.725340136054422
+   ],
+   "C@85": [
+    3.27468112244898,
+    6.34458398744113
+   ],
+   "C@170": [
+    6.380952380952381,
+    10.18622448979592
+   ],
+   "C@255": [
+    6.655358778126637,
+    10.610609628466772
+   ],
+   "D@85": [
+    4.239861329147043,
+    7.689102564102564
+   ],
+   "D@170": [
+    5.629447933019362,
+    9.50311028257457
+   ],
+   "D@255": [
+    6.565476190476191,
+    10.100340136054422
+   ]
+  }
+ },
+ "decontamination": [
+  {
+   "kind": "pretrain",
+   "source": "fineweb",
+   "raw": 4188430,
+   "duplicates": 4070,
+   "contaminated": 0,
+   "train": 4182360,
+   "val": 2000,
+   "fingerprint": "3ffcc40e161c",
+   "examples": 0
+  },
+  {
+   "kind": "pretrain",
+   "source": "fineweb_pt",
+   "raw": 10436294,
+   "duplicates": 25560,
+   "contaminated": 0,
+   "train": 10408734,
+   "val": 2000,
+   "fingerprint": "54a083acbe02",
+   "examples": 0
+  },
+  {
+   "kind": "pretrain",
+   "source": "finemath",
+   "raw": 523400,
+   "duplicates": 0,
+   "contaminated": 2,
+   "train": 521398,
+   "val": 2000,
+   "fingerprint": "2cd302154afc",
+   "examples": 2
+  },
+  {
+   "kind": "pretrain",
+   "source": "codeparrot",
+   "raw": 194750,
+   "duplicates": 1485,
+   "contaminated": 0,
+   "train": 191265,
+   "val": 2000,
+   "fingerprint": "22f719bf4f29",
+   "examples": 0
+  },
+  {
+   "kind": "sft",
+   "source": "gsm8k",
+   "raw": 7473,
+   "duplicates": 0,
+   "contaminated": 0,
+   "train": 7100,
+   "val": 373,
+   "fingerprint": "041b5f20507a",
+   "examples": 0
+  },
+  {
+   "kind": "sft",
+   "source": "mbpp",
+   "raw": 474,
+   "duplicates": 0,
+   "contaminated": 5,
+   "train": 446,
+   "val": 23,
+   "fingerprint": "b141a30b4cec",
+   "examples": 5
+  },
+  {
+   "kind": "sft",
+   "source": "tinygsm",
+   "raw": 696830,
+   "duplicates": 17197,
+   "contaminated": 1,
+   "train": 21000,
+   "val": 500,
+   "fingerprint": "43de51a8a38a",
+   "examples": 1
+  },
+  {
+   "kind": "sft",
+   "source": "smoltalk",
+   "raw": 460341,
+   "duplicates": 129,
+   "contaminated": 5,
+   "train": 46000,
+   "val": 500,
+   "fingerprint": "68317451f44f",
+   "examples": 5
+  }
+ ]
+}

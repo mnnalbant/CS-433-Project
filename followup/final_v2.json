@@ -1,0 +1,8 @@
+{
+  "base_steps": 7125,
+  "sft_steps": 255,
+  "base_tag": "final_b7125",
+  "sft_tag": "final_b7125_s255",
+  "lineage_steps": 7380,
+  "why": "Follow-up E255 (followup/preregistration_e255.json): a complete 255-step SFT schedule beat cell B; deviation from the original pre-registered rule (which could only choose 85/340/680), reported as such. Only used if the E255 decision is GO."
+}

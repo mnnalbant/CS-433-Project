@@ -1,0 +1,141 @@
+{
+  "comment": "Allocation study, two phases. EXPLORATION (does not count toward B, brief FAQ): a 2x2 matrix on a d12 measures where an equal FLOP increment buys more validation accuracy, pretraining or SFT, and whether longer pretraining changes the return on SFT. FINAL: one production run of the same recipe whose lineage uses (almost) the whole budget B, split between pretraining and SFT by the pre-registered rule in 'final' applied to the exploration results. Single source of truth for alloc/*.py, the runners and the notebook; frozen by the journal at its creation.",
+  "name": "alloc_pt_vs_sft_d12",
+  "budget_flops": 3e+18,
+  "model": {
+    "depth": 12,
+    "aspect_ratio": 64,
+    "head_dim": 128,
+    "max_seq_len": 1024,
+    "window_pattern": "L",
+    "vocab_size": 32768
+  },
+  "batch_size_seqs": 512,
+  "tokens_per_step": 524288,
+  "data_config": "configs/data/alloc_mathcode.json",
+  "pretrain_mixture": "configs/mixtures/alloc_mathcode.json",
+  "sft_mixture": "gsm8k:40,mbpp:80,tinygsm:10,smoltalk:10",
+  "sft_mixture_comment": "Baseline SFT sources with the baseline's relative repeat factors 4:8:1:1, scaled x10 so that ONE seeded mixture (TaskMixture, seed 42) is long enough for every SFT length that may be used (85, 340 in the matrix; up to 680 in the final run). Every branch uses this same mixture and is truncated at its step count by --num-iterations. The expected exposure of an example in the first N steps depends only on N, not on the scaling factor.",
+  "base_flags": {
+    "depth": 12,
+    "aspect-ratio": 64,
+    "head-dim": 128,
+    "max-seq-len": 1024,
+    "window-pattern": "L",
+    "batch-size": 512,
+    "embedding-lr": 0.3,
+    "unembedding-lr": 0.008,
+    "matrix-lr": 0.02,
+    "scalar-lr": 0.5,
+    "weight-decay": 0.28,
+    "warmup-steps": 40,
+    "warmdown-ratio": 0.65,
+    "final-lr-frac": 0.05,
+    "eval-every": 250,
+    "eval-tokens": 10485760,
+    "sample-every": -1,
+    "save-every": 100,
+    "run": "dummy"
+  },
+  "sft_flags": {
+    "source": "base",
+    "load-optimizer": 1,
+    "max-seq-len": 1024,
+    "batch-size": 512,
+    "embedding-lr": 0.3,
+    "unembedding-lr": 0.008,
+    "matrix-lr": 0.02,
+    "init-lr-frac": 0.8,
+    "warmup-ratio": 0.0,
+    "warmdown-ratio": 0.5,
+    "final-lr-frac": 0.0,
+    "eval-every": 85,
+    "eval-tokens": 5242880,
+    "val-every": -1,
+    "save-every": 85,
+    "run": "dummy"
+  },
+  "bases": {
+    "b1745": {
+      "steps": 1745,
+      "tag": "alloc_b1745"
+    },
+    "b2000": {
+      "steps": 2000,
+      "tag": "alloc_b2000"
+    }
+  },
+  "cells": {
+    "A": {
+      "base": "b1745",
+      "sft_steps": 85,
+      "tag": "alloc_A_b1745_s85",
+      "role": "experimental reference"
+    },
+    "B": {
+      "base": "b2000",
+      "sft_steps": 85,
+      "tag": "alloc_B_b2000_s85",
+      "role": "extra pretraining"
+    },
+    "C": {
+      "base": "b1745",
+      "sft_steps": 340,
+      "tag": "alloc_C_b1745_s340",
+      "role": "extra SFT"
+    },
+    "D": {
+      "base": "b2000",
+      "sft_steps": 340,
+      "tag": "alloc_D_b2000_s340",
+      "role": "both increments"
+    }
+  },
+  "sft_save_every_comment": "save-every 85 only WRITES checkpoints (no FLOPs, no effect on training): the 340-step branches C and D leave checkpoints at 85/170/255 that are evaluated as a free ablation (score along the SFT schedule; C@85 vs A isolates the LR-decay schedule at equal steps). They are never submitted. eval-every must equal save-every: chat_sft's intermediate save reads val_bpb, which only exists if the validation-loss pass ran (NameError otherwise; found by tests/cpu_e2e.py). That pass is forward-only and not training.",
+  "ablation_evals": {
+    "bases": true,
+    "sft_intermediate": true
+  },
+  "job_order": [
+    "base_b1745",
+    "sft_A",
+    "sft_C",
+    "base_b2000",
+    "sft_B",
+    "sft_D"
+  ],
+  "retry_pool_steps": 400,
+  "probe_allowance_flops": 8000000000000000.0,
+  "probes": {
+    "probe_cpu_smoke": {
+      "comment": "tiny CPU/GPU pipeline smoke (d2-d4); charged at its own estimate_flops()"
+    },
+    "probe_sft_offbyone": {
+      "comment": "tiny chat_sft runs at the chosen accumulation G; charged at its own estimate_flops()"
+    },
+    "probe_d12_mem": {
+      "comment": "5 real d12 base steps at the chosen device batch: peak memory + throughput",
+      "steps": 5
+    }
+  },
+  "heartbeat_seconds": 30,
+  "lease_ttl_seconds": 600,
+  "exploration_cap_flops": 2.5e+18,
+  "exploration_cap_comment": "PRACTICAL limit on exploration spend (your GPU hours), not a course rule: exploratory runs do not count toward B. Matrix 1.8643e18 + probes + retry pool 400 q = 2.03e18. Raise it if you have the GPU time.",
+  "final": {
+    "comment": "The final production run (runs/experiment.sh): same d12 recipe, data and schedules as the exploration, lineage = lineage_steps x q = 2.9942e18 < B (0.19% margin, the 5% tolerance is never used). SFT steps are chosen from sft_candidates by the rule below; pretraining gets the rest. Exploration spend and replays of the final run do not enter its ledger.",
+    "lineage_steps": 7380,
+    "sft_candidates": [
+      85,
+      340,
+      680
+    ],
+    "rule": "Pre-registered. Relevant SFT return = D-B (the extra SFT on the LONGER base, closest to the final base). 680 if D-B 95% CI lower bound > 0 AND B-C < 0 (SFT beat pretraining at equal FLOPs) AND D > D@255 (still improving at 340); else 340 if D-B > 0; else 85. Pretraining steps = lineage_steps - SFT steps. Ties/ambiguity resolve to the tested, cheaper option.",
+    "base_flag_overrides": {
+      "save-every": 200
+    },
+    "baseline_validation_score": 8.87,
+    "baseline_comment": "brief, Table 2: the baseline's official validation score (final score 8.87 points)",
+    "max_data_fraction": 0.95
+  }
+}

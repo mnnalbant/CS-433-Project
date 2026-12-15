@@ -1,0 +1,38 @@
+{
+  "team": "<team name>",
+  "sources": [
+    {
+      "name": "fineweb",
+      "how_used": "tokenizer training text only (the required 4-file baseline entry, unchanged); not in the training mixture."
+    },
+    {
+      "name": "fineweb_pt",
+      "how_used": "pretraining, 85% of the pre-packing token mixture (configs/mixtures/alloc_mathcode.json): FineWeb sample-10BT, first 10 of 15 files, enough for the full-budget run without repeating (fraction read is reported). No filter."
+    },
+    {
+      "name": "finemath",
+      "how_used": "pretraining, 7.5% of the pre-packing token mixture. No filter."
+    },
+    {
+      "name": "codeparrot",
+      "how_used": "pretraining, 7.5% of the pre-packing token mixture. No filter."
+    },
+    {
+      "name": "gsm8k",
+      "how_used": "SFT, repeat factor 40 in the shared mixture gsm8k:40,mbpp:80,tinygsm:10,smoltalk:10 (baseline factors 4:8:1:1 scaled x10); the submitted run is truncated at its SFT step count, so it sees only a prefix of this seeded mixture."
+    },
+    {
+      "name": "mbpp",
+      "how_used": "SFT, repeat factor 80 in the shared mixture (train/prompt/validation splits only, never the test split)."
+    },
+    {
+      "name": "tinygsm",
+      "how_used": "SFT, max_docs 21000 (as the baseline), repeat factor 10 in the shared mixture."
+    },
+    {
+      "name": "smoltalk",
+      "how_used": "SFT, max_docs 46000 (as the baseline), repeat factor 10 in the shared mixture."
+    }
+  ],
+  "notes": "Compute-allocation study: a 2x2 exploration on a d12 (pretraining vs SFT increments of equal FLOPs; exploration does not count toward B) decides the pretraining/SFT split of the final full-budget run by a pre-registered rule. Data: catalog datasets only, built with the standard pipeline (exact dedup, decontamination against the validation suite, seeded splits, manifests and fingerprints); no selection filters, no model-based selection, so C_data = 0. Pretraining mixture 85% FineWeb / 7.5% FineMath / 7.5% CodeParrot by pre-packing token weight; SFT sources and limits as in configs/data/baseline.json. No synthetic data of our own, no validation data in training, no pretrained weights, no RL."
+}

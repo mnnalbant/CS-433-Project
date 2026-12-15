@@ -1,0 +1,22 @@
+{
+ "label": "C@85",
+ "model": "sft:alloc_C_b1745_s340:85",
+ "meta_sha256": "444760eab2c1e9acfeb8c35b97e40e6d78e84eb711f1a4c9972d251b8c649b7d",
+ "max_problems": -1,
+ "official_full_suite": true,
+ "wall_seconds": 67,
+ "at": "2026-12-09T06:02:02+00:00",
+ "host": "kl008:3412834",
+ "command": [
+  "python",
+  "-m",
+  "scripts.evaluate",
+  "--model",
+  "sft:alloc_C_b1745_s340:85",
+  "--output",
+  "/scratch/mutlu/CS433-alloc-study/results/alloc/eval/C@85.json",
+  "--save-outputs",
+  "/scratch/mutlu/CS433-alloc-study/results/alloc/eval/C@85_outputs.jsonl"
+ ],
+ "ablation": true
+}

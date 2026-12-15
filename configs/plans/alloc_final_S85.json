@@ -1,0 +1,8 @@
+{
+  "note": "Allocation study, FINAL run option with 85 SFT steps: d12, 7295 pretraining steps + 85 SFT steps = 7380 steps (2.9942e18 < B). Cross-check: python -m scripts.plan_budget --plan configs/plans/alloc_final_S85.json",
+  "models": {"policy": {"depth": 12, "aspect_ratio": 64, "head_dim": 128, "max_seq_len": 1024, "window_pattern": "L"}},
+  "train": [
+    {"model": "policy", "stage": "pretraining", "steps": 7295, "batch_size": 512},
+    {"model": "policy", "stage": "sft", "steps": 85, "batch_size": 512}
+  ]
+}

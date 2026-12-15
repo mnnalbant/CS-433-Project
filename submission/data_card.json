@@ -1,0 +1,89 @@
+{
+  "team": "<team name>",
+  "sources": [
+    {
+      "name": "codeparrot",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "codeparrot",
+        "num_shards": 4
+      },
+      "train_docs": 191265,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "pretraining, 7.5% of the pre-packing token mixture. No filter."
+    },
+    {
+      "name": "finemath",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "finemath",
+        "num_shards": 5
+      },
+      "train_docs": 521398,
+      "contaminated_removed": 2,
+      "data_flops": 0.0,
+      "how_used": "pretraining, 7.5% of the pre-packing token mixture. No filter."
+    },
+    {
+      "name": "fineweb_pt",
+      "kind": "pretrain",
+      "spec": {
+        "registry": "fineweb",
+        "num_shards": 10
+      },
+      "train_docs": 10408734,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "pretraining, 85% of the pre-packing token mixture (configs/mixtures/alloc_mathcode.json): FineWeb sample-10BT, first 10 of 15 files, enough for the full-budget run without repeating (fraction read is reported). No filter."
+    },
+    {
+      "name": "gsm8k",
+      "kind": "sft",
+      "spec": {
+        "registry": "gsm8k"
+      },
+      "train_docs": 7100,
+      "contaminated_removed": 0,
+      "data_flops": 0.0,
+      "how_used": "SFT, repeat factor 40 in the shared mixture gsm8k:40,mbpp:80,tinygsm:10,smoltalk:10 (baseline factors 4:8:1:1 scaled x10); the submitted run is truncated at its SFT step count, so it sees only a prefix of this seeded mixture."
+    },
+    {
+      "name": "mbpp",
+      "kind": "sft",
+      "spec": {
+        "registry": "mbpp"
+      },
+      "train_docs": 446,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "SFT, repeat factor 80 in the shared mixture (train/prompt/validation splits only, never the test split)."
+    },
+    {
+      "name": "smoltalk",
+      "kind": "sft",
+      "spec": {
+        "registry": "smoltalk",
+        "max_docs": 46000
+      },
+      "train_docs": 46000,
+      "contaminated_removed": 5,
+      "data_flops": 0.0,
+      "how_used": "SFT, max_docs 46000 (as the baseline), repeat factor 10 in the shared mixture."
+    },
+    {
+      "name": "tinygsm",
+      "kind": "sft",
+      "spec": {
+        "registry": "tinygsm",
+        "max_docs": 21000
+      },
+      "train_docs": 21000,
+      "contaminated_removed": 1,
+      "data_flops": 0.0,
+      "how_used": "SFT, max_docs 21000 (as the baseline), repeat factor 10 in the shared mixture."
+    }
+  ],
+  "notes": "Compute-allocation study: a 2x2 exploration on a d12 (pretraining vs SFT increments of equal FLOPs; exploration does not count toward B) decides the pretraining/SFT split of the final full-budget run by a pre-registered rule. Data: catalog datasets only, built with the standard pipeline (exact dedup, decontamination against the validation suite, seeded splits, manifests and fingerprints); no selection filters, no model-based selection, so C_data = 0. Pretraining mixture 85% FineWeb / 7.5% FineMath / 7.5% CodeParrot by pre-packing token weight; SFT sources and limits as in configs/data/baseline.json. No synthetic data of our own, no validation data in training, no pretrained weights, no RL.",
+  "data_flops": 0.0
+}

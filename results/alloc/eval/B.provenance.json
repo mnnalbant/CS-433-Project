@@ -1,0 +1,22 @@
+{
+ "label": "B",
+ "model": "sft:alloc_B_b2000_s85:85",
+ "meta_sha256": "e94c3bbe781018c294a57725da9b20514c615d8920823be5509ab3fa91fa7d8d",
+ "max_problems": -1,
+ "official_full_suite": true,
+ "wall_seconds": 61,
+ "at": "2026-12-09T05:56:58+00:00",
+ "host": "kl008:3412834",
+ "command": [
+  "python",
+  "-m",
+  "scripts.evaluate",
+  "--model",
+  "sft:alloc_B_b2000_s85:85",
+  "--output",
+  "/scratch/mutlu/CS433-alloc-study/results/alloc/eval/B.json",
+  "--save-outputs",
+  "/scratch/mutlu/CS433-alloc-study/results/alloc/eval/B_outputs.jsonl"
+ ],
+ "ablation": false
+}
